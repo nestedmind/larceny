@@ -1,6 +1,6 @@
-# Plotkeeper: diagram notes
+# Sprottlebed: diagram notes
 
-Plotkeeper is a made-up product for booking allotment plots. Its providers (Mapstone, Paylane, Postwick) and every file cited below are invented to show what proof looks like. In a real project these files live in the project's own repo.
+Sprottlebed is a made-up product for booking allotment plots. Its providers (Vennigrook, Zindlemoor, Frindlecote) and every file cited below are invented to show what proof looks like. In a real project these files live in the project's own repo.
 
 Element ids match the ids in `architecture.excalidraw`.
 
@@ -19,9 +19,9 @@ Element ids match the ids in `architecture.excalidraw`.
 | `worker` Reminder worker | planned | `worker/main.py` is a stub, and the deploy workflow does not start it |
 | `photos` Photo store | running | `.github/workflows/deploy.yml` starts the `photos` storage service |
 | `db` Database | running | `.github/workflows/deploy.yml` starts the `db` service |
-| `maps` Mapstone | running | `web/map.ts` loads tiles with the Mapstone client library; `web` gets `MAPSTONE_PUBLIC_KEY` |
-| `pay` Paylane | running | `api/fees.py` imports the Paylane client library; `api` gets `PAYLANE_SECRET_KEY` |
-| `mail` Postwick | planned | no code imports a Postwick client, and no deployed service gets a Postwick setting |
+| `maps` Vennigrook | running | `web/map.ts` loads tiles with the Vennigrook client library; `web` gets `VENNIGROOK_PUBLIC_KEY` |
+| `pay` Zindlemoor | running | `api/fees.py` imports the Zindlemoor client library; `api` gets `ZINDLEMOOR_SECRET_KEY` |
+| `mail` Frindlecote | planned | no code imports a Frindlecote client, and no deployed service gets a Frindlecote setting |
 
 ## Arrows
 
@@ -37,15 +37,15 @@ Element ids match the ids in `architecture.excalidraw`.
 | `a8` | admin gate to admin console: signed-in requests | running | `deploy/gate.conf` forwards to `console` |
 | `a9` | admin console to Booking API: plot changes | running | `console` gets `API_URL`; `console/api.ts` calls it |
 | `a10` | Booking API to database: reads, writes | running | `api` gets `DATABASE_URL`; `api/db.py` uses the database client library |
-| `a11` | Booking API to Paylane: fee payments | running | `api/fees.py` creates charges with the Paylane client library |
-| `a12` | reminder worker to Postwick: reminder emails | planned | neither end is built |
-| `a13` | gardener to Mapstone: map tiles, straight from the browser (bypass) | running | `web/map.ts` requests tiles from the browser, not through the proxy |
+| `a11` | Booking API to Zindlemoor: fee payments | running | `api/fees.py` creates charges with the Zindlemoor client library |
+| `a12` | reminder worker to Frindlecote: reminder emails | planned | neither end is built |
+| `a13` | gardener to Vennigrook: map tiles, straight from the browser (bypass) | running | `web/map.ts` requests tiles from the browser, not through the proxy |
 
 ## Footnotes
 
 | Footnote | Link | Status | Proof | Why it is not drawn |
 |---|---|---|---|---|
-| [1] | Paylane to Booking API, through the proxy: webhook when a fee is paid | running | `deploy/proxy.conf` forwards `/webhooks/paylane` to `api`; `api/webhooks.py` handles it | it would run right to left across other arrows |
+| [1] | Zindlemoor to Booking API, through the proxy: webhook when a fee is paid | running | `deploy/proxy.conf` forwards `/webhooks/zindlemoor` to `api`; `api/webhooks.py` handles it | it would run right to left across other arrows |
 | [2] | Reminder worker to database: reads due bookings | planned | the worker is a stub | it would cross the fee-payments arrow |
 
 ## Export
