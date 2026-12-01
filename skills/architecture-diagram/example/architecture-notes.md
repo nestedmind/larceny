@@ -1,0 +1,55 @@
+# Plotkeeper: diagram notes
+
+Plotkeeper is a made-up product for booking allotment plots. Its providers (Mapstone, Paylane, Postwick) and every file cited below are invented to show what proof looks like. In a real project these files live in the project's own repo.
+
+Element ids match the ids in `architecture.excalidraw`.
+
+## Boxes
+
+| Element | Status | Proof |
+|---|---|---|
+| `gardener` Gardener | person | `web/routes/book` is the booking page |
+| `plotadmin` Plot admin | person | `console/routes/plots` is the plot admin page |
+| `proxy` Proxy | running | `.github/workflows/deploy.yml` starts the `proxy` service; `deploy/proxy.conf` sets TLS and rate limits |
+| `botcheck` Bot check | new | `.github/workflows/deploy.yml` starts the `botcheck` service, added since the last approved diagram |
+| `gate` Admin gate | running | `.github/workflows/deploy.yml` starts the `gate` service |
+| `webapp` Web app | running | `.github/workflows/deploy.yml` starts the `web` service |
+| `api` Booking API | running | `.github/workflows/deploy.yml` starts the `api` service |
+| `console` Admin console | running | `.github/workflows/deploy.yml` starts the `console` service |
+| `worker` Reminder worker | planned | `worker/main.py` is a stub, and the deploy workflow does not start it |
+| `photos` Photo store | running | `.github/workflows/deploy.yml` starts the `photos` storage service |
+| `db` Database | running | `.github/workflows/deploy.yml` starts the `db` service |
+| `maps` Mapstone | running | `web/map.ts` loads tiles with the Mapstone client library; `web` gets `MAPSTONE_PUBLIC_KEY` |
+| `pay` Paylane | running | `api/fees.py` imports the Paylane client library; `api` gets `PAYLANE_SECRET_KEY` |
+| `mail` Postwick | planned | no code imports a Postwick client, and no deployed service gets a Postwick setting |
+
+## Arrows
+
+| Element | Flow | Status | Proof |
+|---|---|---|---|
+| `a1` | gardener to proxy: page requests, forms | running | `deploy/proxy.conf` serves the public hostname |
+| `a2` | proxy to web app: page requests | running | `deploy/proxy.conf` forwards to `web` |
+| `a3` | proxy to bot check: sign-up forms | new | `deploy/proxy.conf` forwards `/sign-up` to `botcheck` |
+| `a4` | bot check to Booking API: checked sign-ups | new | `botcheck` gets `API_URL`; `botcheck/forward.py` posts to it |
+| `a5` | web app to Booking API: bookings (JSON) | running | `web` gets `API_URL`; `web/api.ts` calls it |
+| `a6` | web app to photo store: photo uploads | running | `web` gets `PHOTO_STORE_URL`; `web/upload.ts` writes to it |
+| `a7` | plot admin to admin gate: staff sign-in | running | `deploy/gate.conf` serves the admin hostname |
+| `a8` | admin gate to admin console: signed-in requests | running | `deploy/gate.conf` forwards to `console` |
+| `a9` | admin console to Booking API: plot changes | running | `console` gets `API_URL`; `console/api.ts` calls it |
+| `a10` | Booking API to database: reads, writes | running | `api` gets `DATABASE_URL`; `api/db.py` uses the database client library |
+| `a11` | Booking API to Paylane: fee payments | running | `api/fees.py` creates charges with the Paylane client library |
+| `a12` | reminder worker to Postwick: reminder emails | planned | neither end is built |
+| `a13` | gardener to Mapstone: map tiles, straight from the browser (bypass) | running | `web/map.ts` requests tiles from the browser, not through the proxy |
+
+## Footnotes
+
+| Footnote | Link | Status | Proof | Why it is not drawn |
+|---|---|---|---|---|
+| [1] | Paylane to Booking API, through the proxy: webhook when a fee is paid | running | `deploy/proxy.conf` forwards `/webhooks/paylane` to `api`; `api/webhooks.py` handles it | it would run right to left across other arrows |
+| [2] | Reminder worker to database: reads due bookings | planned | the worker is a stub | it would cross the fee-payments arrow |
+
+## Export
+
+- Settings: scale 2, padding 32, white background, light mode.
+- Size: 3888 x 2220 pixels.
+- Method: `exportToBlob` from `@excalidraw/excalidraw` 0.17.6 in headless Chrome, after `restoreElements` on the file's elements, with `getDimensions` setting the scale. A real project names its export script here.

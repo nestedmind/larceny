@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6
+
+- New `architecture-diagram` skill: one standard for a project's architecture diagram. Every box and arrow is traced to the code and deploy config, the diagram is drawn in Excalidraw with fixed colours and layout rules, and the owner approves the PNG before merge. It ships with an example for a made-up product (#163).
+
 ## 0.1.5
 
 - The README is rewritten, with an org chart of the crew. Renaming and uninstall details moved to `docs/renaming.md` and `docs/uninstall.md`, and the GitHub-comment workaround moved to `docs/limitations.md` (#144).
