@@ -2,9 +2,9 @@
 
 Sprottlebed is a made-up product for booking allotment plots. Its providers (Vennigrook, Zindlemoor, Frindlecote) and every file cited below are invented to show what proof looks like. In a real project these files live in the project's own repo.
 
-Element ids match the ids in `architecture.excalidraw`.
+Element ids match the ids in `architecture.excalidraw`. For a person, the id is the figure's body, which the arrows bind to. The head is `<id>-head` and the role name is `<id>-role`.
 
-## Boxes
+## People and boxes
 
 | Element | Status | Proof |
 |---|---|---|
@@ -45,11 +45,11 @@ Element ids match the ids in `architecture.excalidraw`.
 
 | Footnote | Link | Status | Proof | Why it is not drawn |
 |---|---|---|---|---|
-| [1] | Zindlemoor to Booking API, through the proxy: webhook when a fee is paid | running | `deploy/proxy.conf` forwards `/webhooks/zindlemoor` to `api`; `api/webhooks.py` handles it | it would run right to left across other arrows |
+| [1] | Zindlemoor to Booking API, through the proxy: webhook when a fee is paid (bypass) | running | `deploy/proxy.conf` forwards `/webhooks/zindlemoor` to `api`; `api/webhooks.py` handles it | from the providers back to the proxy, it would cross other arrows |
 | [2] | Reminder worker to database: reads due bookings | planned | the worker is a stub | it would cross the fee-payments arrow |
 
 ## Export
 
 - Settings: scale 2, padding 32, white background, light mode.
-- Size: 3888 x 2220 pixels.
+- Size: 4017 x 2156 pixels.
 - Method: `exportToBlob` from `@excalidraw/excalidraw` 0.17.6 in headless Chrome, after `restoreElements` on the file's elements, with `getDimensions` setting the scale. A real project names its export script here.

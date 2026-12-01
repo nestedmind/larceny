@@ -52,54 +52,65 @@ Draw in Excalidraw with its hand-drawn style, whatever tool an earlier diagram u
 | Data | The databases, caches and queues we run |
 | Outside providers | What other companies run |
 
-A bot check or gate that an outside provider runs sits in the edge column.
+**People are figures, not boxes.** A circle head, a rounded-rectangle body below it and the role written under them ("Gardener", "Plot admin").
+
+**Frames group related boxes and say who builds or runs them:** "Services we run", "Data (we run)", "Clients (we build)", "Providers we rent". Title each frame in its top-left corner, and use only the frames the project needs. Every box sits in a frame. People have none. Outside providers may sit in one column or in a grid inside their frame, whichever keeps the arrows clean.
+
+A bot check or gate that another company runs sits in the edge column, outside any "we run" frame, in its own frame titled "Providers we rent".
 
 **One box per outside provider.** The label gives its name and what it does for the project. A provider with two jobs gets one box that names both, such as "photos and database backups", with one arrow per flow. If one job runs and the other is planned, the box is solid, the planned arrow is dashed, and the label marks that job as planned.
 
-**Legend.** Every diagram has a legend with these four entries, and the same entry looks the same in every project:
+**Black lines on white, with no coloured fills.** The line style says whether something runs: solid is running, dashed is planned. Colour marks only two other things. Red marks a bypass. A muted teal outline, with a small tag, marks something new. A box's column or owner never changes its colour: the frames say who runs it.
 
-| Entry | Means |
+**Legend.** Every diagram has these five entries, drawn the same way in every project:
+
+| Entry text | Means |
 |---|---|
 | Running | Built, and the deploy config starts it or deployed code calls it |
-| Planned | Not built, or not proven to run |
-| New | Built, and added since the last approved diagram. A first diagram may have none, and keeps the entry |
-| Bypass | A path that skips a layer the reader would expect it to pass, such as a browser that loads from a provider without passing the edge |
+| Planned: not running yet | Not built, or not proven to run |
+| New | Added since the last approved diagram. It is still solid or dashed by whether it runs. A first diagram may have none, and keeps the entry |
+| Bypass: skips our backend, or comes in from outside | A path that goes around our backend, such as a browser loading straight from a provider, or a call another company's system makes in to us, such as a webhook. People using the product through its front door are not a bypass |
+| Frame: a titled group | The grey dashed frames |
 
-**Fixed colours.** Use these values in every project. A box's colour follows who it is and who runs it, never its column: a bot check another company runs is an outside provider, in the edge column. The legend also keys these box colours.
+**Fixed values.** Use these in every project.
 
-| Box | Fill | Stroke | Line |
-|---|---|---|---|
-| Person | `#fff4e6` | `#e8590c` | solid |
-| Running, ours (edge, services and data) | `#e7f5ff` | `#1971c2` | solid |
-| Outside provider | `#f3f0ff` | `#6741d9` | solid |
-| New, replaces the colour of its kind | `#ebfbee` | `#2f9e44` | solid |
-| Planned, replaces the colour of its kind | `#ffffff` | `#868e96` | dashed |
+| Used for | Stroke or text colour |
+|---|---|
+| Running and planned lines, box outlines, figures, box text, role names, arrow labels | `#1e1e1e` |
+| New: box outline, arrow, the "new" tag, its legend text | `#0b7285` |
+| Bypass: arrow, its label, its footnote, its legend text | `#c92a2a` |
+| Frame outline | `#868e96` |
+| Frame titles, other footnotes, the Frame legend text | `#495057` |
 
-| Arrow | Stroke | Line |
-|---|---|---|
-| Running | `#1e1e1e` | solid |
-| New | `#2f9e44` | solid |
-| Planned | `#868e96` | dashed |
-| Bypass | `#e03131` | dotted |
+| Element | Style |
+|---|---|
+| Box, figure | Fill `#ffffff` so lines behind it do not show, fill style solid, width 2, rounded corners (`roundness` type 3) |
+| Frame | Dashed, width 1, transparent fill, corner radius 24 |
+| Arrow | Width 2, one arrowhead, straight or right-angled (`roundness` off). Solid, or dashed when planned |
+| Figure | Head: ellipse 26 x 26. Gap 4. Body: rounded rectangle 32 x 44, radius 10. Role: 16 px, centred 6 below the body |
+| "new" tag | The word `new`, 13 px, inside the box's top-right corner, 10 from the right and 6 from the top |
+| Text | Virgil (`fontFamily: 1`). Title 28 px. Box labels, frame titles, legend and footnotes 16 px. Arrow labels 14 px |
 
-A bypass keeps the bypass style when it is new. A planned bypass is drawn as planned, with "bypass" in its label.
+All elements have roughness 1. A frame is dashed like a planned box, and differs by being grey, thinner and rounder, with a title and boxes inside.
 
-Every box has stroke width 2, roughness 1, a solid fill style and rounded corners. Text is `#1e1e1e` in the Virgil font (`fontFamily: 1`).
+The styles combine. A planned bypass is red and dashed. A new bypass stays red, with "new" in its label. A new arrow is teal and has no tag.
 
 ## 3. Layout rules
 
 - No arrow crosses another. Move boxes or reroute until none does. A line jump or bridge is still a crossing.
 - Every arrow has text that says what flows along it ("signup email", "nightly backup"). "Uses" and "calls" say nothing.
 - Boxes in one group are the same size.
-- No arrow runs through a box, and no label covers a box or another line.
-- When a link cannot be drawn cleanly, leave the arrow out and add a footnote that states the link accurately: both ends, what flows, "planned" if it is, and why it is not drawn. Mark the box with `[1]`, `[2]`. Virgil draws superscript digits badly.
+- No arrow runs through a box, and no label covers a box, a line (its own too) or a frame's edge or title.
+- When a link cannot be drawn cleanly, leave the arrow out and add a footnote that states the link accurately: both ends, what flows, "planned" if it is, "bypass" if it is one, and why it is not drawn. Mark the box with `[1]`, `[2]`. Virgil draws superscript digits badly.
 
 **Drawing method:**
 
-- Set a grid first: one x for each column and one y for each row. The example uses boxes of 200 by 80, gaps of 220 between columns and 80 between rows. Under about 200 between columns, arrow labels touch the arrowheads.
-- Run arrows through empty grid cells and the gaps. Send a bypass around the outside.
+- Set a grid first: one x for each column and one y for each row. The example uses boxes of 200 by 80, gaps of 220 between columns and 80 between rows. Under about 200 between columns, arrow labels touch the arrowheads. A frame has 32 of padding at the sides and bottom, and 44 above its first box for the title.
+- Run arrows through empty grid cells and the gaps. Send a bypass around the outside, above or below every frame.
 - Keep each box label to two short lines: the name, then what it does.
-- Bind each arrow to both its boxes and each label to its element, and give boxes and arrows stable ids that the notes file can name. If you generate the file with a script, use Excalidraw's `convertToExcalidrawElements` with `regenerateIds: false`, not hand-written JSON.
+- Bind each arrow to both its ends and each box label to its box. For a person, bind to the figure's body.
+- Make each arrow label a separate text element beside its line: above a horizontal run, to the right of a vertical one. Excalidraw puts a bound arrow label on top of the line. A separate label stays behind when its arrow moves, so move it too.
+- Give boxes, bodies and arrows stable ids that the notes file can name, and name an arrow's label `<arrow id>-label`. If you generate the file with a script, use Excalidraw's `convertToExcalidrawElements` with `regenerateIds: false`, not hand-written JSON.
 - Set the file's `source` field to `https://excalidraw.com`, so no local server address is saved.
 - With a script over the saved file, you can check box sizes, bindings, labels, crossings and dashed lines. Still open the PNG.
 
@@ -144,7 +155,7 @@ Add the same rule to the coders' brief, which is whatever each coder gets with a
 
 ## 7. Worked example
 
-[example/architecture.png](example/architecture.png) and its source [example/architecture.excalidraw](example/architecture.excalidraw) meet this standard for a made-up product. [example/architecture-notes.md](example/architecture-notes.md) is its notes file. The product, its providers and the files its notes cite do not exist. Start from the example's source for its grid, legend and footnotes.
+[example/architecture.png](example/architecture.png) and its source [example/architecture.excalidraw](example/architecture.excalidraw) meet this standard for a made-up product. [example/architecture-notes.md](example/architecture-notes.md) is its notes file. The product, its providers and the files its notes cite do not exist. Start from the example's source for its grid, figures, frames, legend and footnotes.
 
 ## Red flags
 
@@ -155,7 +166,9 @@ Add the same rule to the coders' brief, which is whatever each coder gets with a
 | "Another tool is quicker" | Excalidraw, so every project's diagram reads the same way |
 | "Same provider, shown twice because it does two jobs" | One box, both jobs in its label, one arrow per flow |
 | "Line crossings are expected, use line jumps" | Reroute, move a box, or use a footnote |
-| "Solid and dashed are enough for a legend" | All four entries, and the key for the box colours |
+| "Solid and dashed are enough for a legend" | All five entries |
+| "A colour for each kind of box reads better" | No coloured fills. Frames group, line styles show status, and only new and bypass have a colour |
+| "The webhook arrives through our proxy, so it is a normal path" | It comes in from outside. It is a bypass, in red, drawn or footnoted |
 | "The proof is in my head or in the spec" | It goes in the notes file, which stays in the repo |
 | "The diagram is done once the PNG exists" | It also needs the rule in `CLAUDE.md` and the coders' brief |
 | "Someone checked it against my spec" | The coordinator checks it against the code and looks at the PNG |
